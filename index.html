@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Turn Your Photo into a 3D Character</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        background: #0b0c10;
+        color: white;
+        text-align: center;
+    }
+
+    /* Header background set to white */
+    .top-banner {
+        position: relative;
+        width: 100%;
+        background: #ffffff; /* WHITE background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 0;
+        flex-wrap: wrap;
+        border-bottom: 4px solid #e6e6e6; /* subtle divider */
+    }
+
+    /* Images side by side */
+    .top-banner img {
+        width: 45%;
+        height: auto;
+        max-height: 360px;
+        object-fit: contain; /* keeps images fully visible */
+        border-radius: 10px;
+    }
+
+    /* Blue text as in the design */
+    .header-text {
+        position: absolute;
+        top: 10px;
+        width: 100%;
+        text-align: center;
+        color: #0672ff; /* bright design blue */
+        font-size: 26px;
+        font-weight: bold;
+        padding: 10px 0;
+        text-shadow: 0 0 3px rgba(255,255,255,0.8);
+    }
+
+    .hero {
+        padding: 90px 20px;
+        background: linear-gradient(135deg, #1b1f3b, #080a12);
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+        font-weight: bold;
+        color: #76d9ff;
+    }
+
+    .hero p {
+        font-size: 18px;
+        opacity: 0.85;
+        color: #d8e9ff;
+    }
+
+    .cta-btn {
+        padding: 15px 40px;
+        background: #00e0ff;
+        color: black;
+        font-size: 18px;
+        margin-top: 30px;
+        border-radius: 12px;
+        text-decoration: none;
+        display: inline-block;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    .cta-btn:hover {
+        background: #ffffff;
+        color: black;
+        transform: scale(1.05);
+    }
+
+    .section {
+        padding: 60px 20px;
+    }
+
+    .section h2 {
+        color: #76d9ff;
+        font-size: 32px;
+    }
+
+    .upload-box {
+        margin: 30px auto;
+        width: 330px;
+        padding: 30px;
+        background: #11131a;
+        border-radius: 12px;
+        border: 1px solid #2d3348;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    input[type="file"] {
+        margin-top: 20px;
+        padding: 10px;
+        width: 100%;
+        background: #0c0d12;
+        color: white;
+        border: 1px solid #444a60;
+        border-radius: 8px;
+    }
+
+    .image-preview {
+        margin: 20px auto;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .image-preview img {
+        max-width: 300px;
+        border-radius: 12px;
+        border: 2px solid #2f3a55;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Top Banner with White Background + navy Blue Text -->
+<div class="top-banner">
+
+    <div class="header-text">You Turn To 3d </div>
+
+    <!-- Left Image -->
+    <img src="https://i.pinimg.com/1200x/9e/63/c6/9e63c62409bffe57d2de795c9cf748ab.jpg" alt="Left Image">
+
+    <!-- Right Image -->
+    <img src="https://i.pinimg.com/1200x/d9/d0/65/d9d0653063929a0ed530f0318658d872.jpg" alt="Right Image">
+
+</div>
+
+<div class="hero">
+    <h1>Turn Your Photo into an Amazing 3D Character</h1>
+    <p>Upload your photo and let AI create a 3D model that moves and presents your content.</p>
+    <a class="cta-btn" href="#upload">Get Started</a>
+</div>
+
+<div class="section" id="upload">
+    <h2>✨ Upload Your Photo</h2>
+    <p>Select a clear photo — we’ll handle the rest!</p>
+
+    <div class="upload-box">
+        <input type="file" id="imageInput" accept="image/*">
+        <p id="status"></p>
+        <button onclick="processImage()" class="cta-btn">Start Conversion</button>
+    </div>
+
+    <div class="image-preview">
+        <div>
+            <h3>Before</h3>
+            <img id="beforeImage" src="https://i.pinimg.com/originals/10/87/97/1087971222500103707.jpg" alt="Before Image">
+        </div>
+        <div>
+            <h3>After</h3>
+            <img id="afterImage" src="" alt="After Image" style="opacity:0.7;">
+        </div>
+    </div>
+</div>
+
+<script>
+function processImage() {
+    const image = document.getElementById("imageInput").files[0];
+    const status = document.getElementById("status");
+    const afterImage = document.getElementById("afterImage");
+
+    if (!image) {
+        status.innerHTML = "⚠️ Please select a photo first";
+        return;
+    }
+
+    status.innerHTML = "⏳ Processing image… Sending to AI system";
+
+    setTimeout(() => {
+        status.innerHTML = "✅ Image processed!";
+        afterImage.src = "https://i.pinimg.com/originals/10/87/97/1087971222500103707.jpg"; 
+        afterImage.style.opacity = 1;
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
